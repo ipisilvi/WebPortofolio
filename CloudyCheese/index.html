@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudy Cheese | Demo Sales System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="img/logoCloudy.png" alt="Cloudy Cheese" />
+        <div><b>Cloudy Cheese</b><small>SALES MANAGEMENT</small></div>
+      </div>
+      <div class="side-label">MENU UTAMA</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">
+          <span>◫</span> Dashboard
+        </button>
+        <button class="nav-link" data-page="transactions">
+          <span>▤</span> Riwayat Transaksi
+        </button>
+        <button class="nav-link" data-page="stock">
+          <span>▦</span> Stok Produk
+        </button>
+        <button class="nav-link" data-page="reports">
+          <span>▥</span> Laporan & Keuangan
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="event-card">
+          <span>✦</span><b>Campus Bazaar</b><small>2 Desember 2026</small>
+          <hr />
+          <small>Creamy Clouds in Every Sip</small>
+        </div>
+        <small class="side-foot">Cloudy Cheese © 2026</small>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div>
+          <div class="eyebrow">
+            CLOUDY CHEESE / <span id="crumb">OVERVIEW</span>
+          </div>
+          <h1 id="page-title">Dashboard Penjualan</h1>
+        </div>
+        <div class="top-actions">
+          <span class="live-dot"></span><span id="today"></span
+          ><button class="primary-btn" id="quick-add">＋ Transaksi Baru</button>
+        </div>
+      </header>
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div>
+            <h2>Ringkasan penjualan</h2>
+            <p>
+              Pantau performa penjualan Cloudy Cheese melalui data simulasi.
+            </p>
+          </div>
+          <span class="date-chip">TARGET · 75 CUP</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              Total omzet <span class="stat-icon blue">↗</span>
+            </div>
+            <strong id="stat-revenue">Rp0</strong
+            ><small>Akumulasi penjualan</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              Transaksi <span class="stat-icon peach">▤</span>
+            </div>
+            <strong id="stat-count">0</strong><small>Jumlah pembelian</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              Produk terjual <span class="stat-icon yellow">☁</span>
+            </div>
+            <strong id="stat-sold">0 <i>cup</i></strong
+            ><small>Dari target 75 cup</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">
+              Estimasi laba <span class="stat-icon green">⌁</span>
+            </div>
+            <strong id="stat-profit">Rp0</strong
+            ><small>Omzet dikurangi HPP produk</small>
+          </article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Performa produk</h3>
+                <p>Jumlah cup terjual berdasarkan varian</p>
+              </div>
+              <span class="soft-tag">DEMO DATA</span>
+            </div>
+            <div class="perf-item">
+              <div class="perf-title">
+                <b><i class="flavor-dot thai"></i> Thai Tea Cream Cheese</b
+                ><strong id="thai-count">0 / 38</strong>
+              </div>
+              <div class="progress"><span id="thai-progress"></span></div>
+              <small>Target 38 cup</small>
+            </div>
+            <div class="perf-item">
+              <div class="perf-title">
+                <b><i class="flavor-dot matcha"></i> Matcha Cream Cheese</b
+                ><strong id="matcha-count">0 / 37</strong>
+              </div>
+              <div class="progress"><span id="matcha-progress"></span></div>
+              <small>Target 37 cup</small>
+            </div>
+            <div class="total-progress">
+              <div>
+                <span>Progress target keseluruhan</span
+                ><b id="target-percent">0%</b>
+              </div>
+              <div class="progress big"><span id="total-progress"></span></div>
+            </div>
+          </article>
+          <article class="panel quick-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Transaksi cepat</h3>
+                <p>Pilih produk untuk mulai mencatat</p>
+              </div>
+              <span class="quick-symbol">＋</span>
+            </div>
+            <button class="quick-product" data-quick="thai">
+              <span class="product-emoji thai-bg">T</span
+              ><span
+                ><b>Thai Tea Cream Cheese</b><small>Rp10.000 / cup</small></span
+              ><span class="arrow">↗</span>
+            </button>
+            <button class="quick-product" data-quick="matcha">
+              <span class="product-emoji matcha-bg">M</span
+              ><span
+                ><b>Matcha Cream Cheese</b><small>Rp10.000 / cup</small></span
+              ><span class="arrow">↗</span>
+            </button>
+            <button class="outline-btn full" data-goto="transactions">
+              Lihat riwayat transaksi →
+            </button>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Transaksi terbaru</h3>
+              <p>Aktivitas penjualan terakhir</p>
+            </div>
+            <button class="text-btn" data-goto="transactions">
+              Lihat semua →
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID TRANSAKSI</th>
+                  <th>WAKTU</th>
+                  <th>PRODUK</th>
+                  <th>QTY</th>
+                  <th>TOTAL</th>
+                  <th>PEMBAYARAN</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recent-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="recent-empty">
+            Belum ada transaksi. Mulai catat penjualan pertamamu.
+          </div>
+        </article>
+      </section>
+      <section class="page" id="page-transactions">
+        <div class="section-intro">
+          <div>
+            <h2>Riwayat transaksi</h2>
+            <p>Seluruh transaksi yang dibuat pada sesi demo ini.</p>
+          </div>
+          <button class="primary-btn" id="add-transaction">
+            ＋ Transaksi Baru
+          </button>
+        </div>
+        <article class="panel">
+          <div class="filter-row">
+            <input
+              id="transaction-search"
+              placeholder="Cari ID atau nama produk..."
+            /><select id="payment-filter">
+              <option value="all">Semua pembayaran</option>
+              <option>Tunai</option>
+              <option>QRIS</option>
+              <option>Transfer</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID TRANSAKSI</th>
+                  <th>TANGGAL & WAKTU</th>
+                  <th>PRODUK</th>
+                  <th>QTY</th>
+                  <th>TOTAL</th>
+                  <th>PEMBAYARAN</th>
+                  <th>AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="transactions-body"></tbody>
+            </table>
+          </div>
+          <div class="empty" id="transactions-empty">
+            Belum ada transaksi yang cocok.
+          </div>
+        </article>
+      </section>
+      <section class="page" id="page-stock">
+        <div class="section-intro">
+          <div>
+            <h2>Stok produk</h2>
+            <p>Kelola ketersediaan produk untuk simulasi penjualan.</p>
+          </div>
+          <button class="outline-btn" id="reset-stock">
+            ↻ Reset stok demo
+          </button>
+        </div>
+        <div class="stock-grid">
+          <article class="stock-card">
+            <div class="stock-top">
+              <span class="product-emoji thai-bg">T</span
+              ><span class="soft-tag">VARIAN 01</span>
+            </div>
+            <h3>Thai Tea Cream Cheese</h3>
+            <p>Harga jual <b>Rp10.000 / cup</b></p>
+            <div class="stock-number">
+              <strong id="stock-thai">38</strong><span>cup tersedia</span>
+            </div>
+            <div class="stock-controls">
+              <button data-stock="thai" data-change="-1">−</button
+              ><button data-stock="thai" data-change="1">＋</button
+              ><input
+                id="stock-thai-input"
+                type="number"
+                min="0"
+                value="38"
+              /><button class="save-stock" data-save-stock="thai">
+                Simpan
+              </button>
+            </div>
+          </article>
+          <article class="stock-card">
+            <div class="stock-top">
+              <span class="product-emoji matcha-bg">M</span
+              ><span class="soft-tag">VARIAN 02</span>
+            </div>
+            <h3>Matcha Cream Cheese</h3>
+            <p>Harga jual <b>Rp10.000 / cup</b></p>
+            <div class="stock-number">
+              <strong id="stock-matcha">37</strong><span>cup tersedia</span>
+            </div>
+            <div class="stock-controls">
+              <button data-stock="matcha" data-change="-1">−</button
+              ><button data-stock="matcha" data-change="1">＋</button
+              ><input
+                id="stock-matcha-input"
+                type="number"
+                min="0"
+                value="37"
+              /><button class="save-stock" data-save-stock="matcha">
+                Simpan
+              </button>
+            </div>
+          </article>
+        </div>
+        <article class="panel note-panel">
+          <b>Catatan Demo</b>
+          <p>
+            Perubahan stok hanya tersimpan di browser yang digunakan untuk demo
+            ini. Data stok aplikasi asli tidak terhubung ke halaman ini.
+          </p>
+        </article>
+      </section>
+      <section class="page" id="page-reports">
+        <div class="section-intro">
+          <div>
+            <h2>Laporan & rekap keuangan</h2>
+            <p>Ringkasan hasil penjualan berdasarkan transaksi demo.</p>
+          </div>
+          <div class="report-actions">
+            <button class="outline-btn" id="reset-demo">
+              ↻ Reset seluruh demo
+            </button>
+            <button class="outline-btn" id="print-report">
+              ⎙ Cetak laporan
+            </button>
+          </div>
+        </div>
+        <div class="stats-grid report-stats">
+          <article class="stat-card">
+            <div class="stat-top">Total omzet</div>
+            <strong id="report-revenue">Rp0</strong
+            ><small>Total pendapatan</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">Total HPP</div>
+            <strong id="report-cost">Rp0</strong
+            ><small>Biaya pokok produk terjual</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">Estimasi laba kotor</div>
+            <strong id="report-profit">Rp0</strong><small>Omzet − HPP</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top">Cup terjual</div>
+            <strong id="report-cups">0</strong
+            ><small>Total kuantitas produk</small>
+          </article>
+        </div>
+        <div class="report-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Rekap per produk</h3>
+                <p>Penjualan dan estimasi laba per varian</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PRODUK</th>
+                    <th>TERJUAL</th>
+                    <th>OMZET</th>
+                    <th>HPP</th>
+                    <th>LABA KOTOR</th>
+                  </tr>
+                </thead>
+                <tbody id="product-report-body"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel capital-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Modal & biaya produk</h3>
+                <p>Nilai simulasi yang dapat disesuaikan</p>
+              </div>
+            </div>
+            <label
+              >Modal awal (Rp)<input
+                type="number"
+                id="capital-input"
+                min="0" /></label
+            ><label
+              >HPP Thai Tea / cup (Rp)<input
+                type="number"
+                id="cost-thai-input"
+                min="0" /></label
+            ><label
+              >HPP Matcha / cup (Rp)<input
+                type="number"
+                id="cost-matcha-input"
+                min="0" /></label
+            ><button class="primary-btn full" id="save-costs">
+              Simpan pengaturan
+            </button>
+            <div class="capital-result">
+              <span>Sisa modal setelah laba kotor</span
+              ><b id="capital-result">Rp0</b>
+            </div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Ringkasan transaksi</h3>
+              <p>Rincian yang dapat dicetak atau disimpan sebagai PDF.</p>
+            </div>
+          </div>
+          <div class="report-summary" id="report-summary"></div>
+        </article>
+      </section>
+    </main>
+    <div class="modal-backdrop" id="transaction-modal" aria-hidden="true">
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">CLOUDY CHEESE / CHECKOUT</span>
+            <h2>Transaksi baru</h2>
+            <p>Masukkan pesanan pelanggan.</p>
+          </div>
+          <button
+            class="close-btn"
+            data-close="transaction-modal"
+            type="button"
+          >
+            ×
+          </button>
+        </div>
+        <form id="transaction-form">
+          <label
+            >Nama pelanggan <span class="optional">(opsional)</span
+            ><input
+              id="customer-name"
+              maxlength="40"
+              placeholder="Nama pelanggan"
+          /></label>
+          <label
+            >Nomor WhatsApp <span class="optional">(opsional)</span
+            ><input
+              id="customer-phone"
+              type="tel"
+              inputmode="tel"
+              placeholder="Contoh: 081234567890"
+          /></label>
+          <div class="form-grid">
+            <label
+              >Thai Tea Cream Cheese <small>Rp10.000 / cup</small
+              ><input
+                id="qty-thai"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                required
+            /></label>
+            <label
+              >Matcha Cream Cheese <small>Rp10.000 / cup</small
+              ><input
+                id="qty-matcha"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                required
+            /></label>
+          </div>
+          <div class="form-grid">
+            <label
+              >Metode pembayaran<select id="payment">
+                <option>Tunai</option>
+                <option>QRIS</option>
+                <option>Transfer</option>
+              </select></label
+            >
+            <label
+              >Uang diterima<input
+                id="amount-paid"
+                type="number"
+                min="0"
+                placeholder="Masukkan nominal"
+            /></label>
+          </div>
+          <div class="checkout-total">
+            <span>Total pembayaran</span><b id="order-total">Rp0</b>
+          </div>
+          <div class="change-row">
+            <span>Kembalian</span><b id="change-due">Rp0</b>
+          </div>
+          <p class="form-error" id="form-error"></p>
+          <button class="primary-btn full" type="submit">
+            Simpan transaksi
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="modal-backdrop" id="receipt-modal" aria-hidden="true">
+      <div class="modal receipt-modal">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">CLOUDY CHEESE / RECEIPT</span>
+            <h2>Struk pembelian</h2>
+          </div>
+          <button class="close-btn" data-close="receipt-modal">×</button>
+        </div>
+        <div id="receipt-content" class="receipt-paper"></div>
+        <div class="receipt-actions">
+          <button class="outline-btn" data-close="receipt-modal">Tutup</button
+          ><button class="primary-btn" id="print-receipt">⎙ Cetak struk</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+    <a href="../index.html#projects" class="back-to-portfolio">
+      <span>←</span>
+      Back to Projects
+    </a>
+
+    <script src="script.js"></script>
+  </body>
+</html>

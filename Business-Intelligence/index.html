@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Flight Ticket Data Transformation</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #071426;
+        color: #eaf2ff;
+      }
+
+      header {
+        padding: 45px 8%;
+        background: linear-gradient(120deg, #102c50, #075985);
+      }
+
+      header h1 {
+        font-size: 30px;
+        margin-bottom: 12px;
+      }
+
+      header p {
+        color: #c5dcf5;
+        line-height: 1.7;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 35px 20px;
+      }
+
+      .section {
+        background: #10233c;
+        padding: 25px;
+        border-radius: 14px;
+        margin-bottom: 22px;
+        border: 1px solid #234568;
+      }
+
+      h2 {
+        color: #65c9ff;
+      }
+
+      .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .tool {
+        background: #183858;
+        padding: 12px 18px;
+        border-radius: 8px;
+      }
+
+      .stages {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 15px;
+      }
+
+      .stage {
+        background: #142b48;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #315577;
+      }
+
+      .stage button {
+        margin-top: 12px;
+        padding: 10px 15px;
+        border: 0;
+        border-radius: 7px;
+        background: #1684c4;
+        color: white;
+        cursor: pointer;
+      }
+
+      .stage button:hover {
+        background: #36a9ed;
+      }
+
+      .detail {
+        display: none;
+        margin-top: 15px;
+        padding: 16px;
+        background: #091b30;
+        border-radius: 9px;
+        line-height: 1.8;
+      }
+
+      .detail.active {
+        display: block;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: #9bb4ce;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 190px;
+        object-fit: contain;
+        background: #091b30;
+        border: 1px solid #315577;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.03);
+      }
+
+      .gallery-caption {
+        font-size: 13px;
+        color: #b9cee4;
+        margin-top: 7px;
+      }
+      /* IMAGE ZOOM */
+      .image-zoom {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        justify-content: center;
+        align-items: center;
+        padding: 30px;
+      }
+
+      .image-zoom.active {
+        display: flex;
+      }
+
+      .image-zoom img {
+        max-width: 95%;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      .close-zoom {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: white;
+        font-size: 40px;
+        cursor: pointer;
+      }
+
+      .gallery img {
+        cursor: zoom-in;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Online Flight Ticket Data Transformation</h1>
+      <p>Created by Siti Silviawati</p>
+      <p>Individual Academic Project | Business Intelligence</p>
+    </header>
+
+    <main>
+      <section class="section">
+        <h2>Project Overview</h2>
+        <p>
+          This project focuses on collecting and transforming online flight
+          ticket data for the Jakarta (JKT) to Singapore (SIN) route from
+          multiple booking platforms, including Tiket.com, Traveloka, and
+          Trip.com. The collected data is processed into a more structured
+          dataset that can be used for further analysis.
+        </p>
+        <p>
+          The workflow consists of three main stages: Data Scraping, Data
+          Blending, and Data Cleansing.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Tools & Technologies</h2>
+        <div class="tools">
+          <div class="tool">Octoparse</div>
+          <div class="tool">KNIME</div>
+          <div class="tool">OpenRefine</div>
+          <div class="tool">Microsoft Excel</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Data Transformation Workflow</h2>
+
+        <div class="stages">
+          <div class="stage">
+            <h3>01. Data Scraping</h3>
+            <p>Collecting online flight ticket information.</p>
+            <button onclick="showDetail(1)">Explore Process</button>
+          </div>
+
+          <div class="stage">
+            <h3>02. Data Blending</h3>
+            <p>Combining data collected from different platforms.</p>
+            <button onclick="showDetail(2)">Explore Process</button>
+          </div>
+
+          <div class="stage">
+            <h3>03. Data Cleansing</h3>
+            <p>Cleaning and standardizing the collected dataset.</p>
+            <button onclick="showDetail(3)">Explore Process</button>
+          </div>
+        </div>
+
+        <div id="detail1" class="detail">
+          <h3>Data Scraping – Octoparse</h3>
+          <p>
+            Collecting online flight ticket data from Tiket.com, Traveloka, and
+            Trip.com using Octoparse. The extracted data is exported into Excel
+            files.
+          </p>
+
+          <div class="gallery">
+            <div>
+              <img
+                src="images/scraping-platform.png"
+                alt="Flight booking platform"
+              />
+              <p class="gallery-caption">Flight booking platform</p>
+            </div>
+            <div>
+              <img
+                src="images/scraping-export.png"
+                alt="Scraping export process"
+              />
+              <p class="gallery-caption">Scraping export process</p>
+            </div>
+            <div>
+              <img
+                src="images/scraping-files.png"
+                alt="Scraping output files"
+              />
+              <p class="gallery-caption">Collected Excel files</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="detail2" class="detail">
+          <h3>Data Blending – KNIME</h3>
+          <p>
+            Combining the Excel files collected from different booking platforms
+            into one dataset using KNIME workflows.
+          </p>
+
+          <div class="gallery">
+            <div>
+              <img
+                src="images/blending-knime-workflow.png"
+                alt="KNIME workflow"
+              />
+              <p class="gallery-caption">KNIME workflow</p>
+            </div>
+            <div>
+              <img src="images/blending-process.png" alt="Blending process" />
+              <p class="gallery-caption">Data blending process</p>
+            </div>
+            <div>
+              <img
+                src="images/blending-final-workflow.png"
+                alt="Final blending workflow"
+              />
+              <p class="gallery-caption">Final blending workflow</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="detail3" class="detail">
+          <h3>Data Cleansing – OpenRefine</h3>
+          <p>
+            Cleaning and standardizing the blended dataset by removing unused
+            columns, correcting portal names, transforming dates, and combining
+            related columns.
+          </p>
+
+          <div class="gallery">
+            <div>
+              <img
+                src="images/cleansing-openrefine.png"
+                alt="OpenRefine data"
+              />
+              <p class="gallery-caption">OpenRefine data preparation</p>
+            </div>
+            <div>
+              <img
+                src="images/cleansing-clustering.png"
+                alt="Portal clustering"
+              />
+              <p class="gallery-caption">Portal name clustering</p>
+            </div>
+            <div>
+              <img
+                src="images/cleansing-joined-columns.png"
+                alt="Joined columns"
+              />
+              <p class="gallery-caption">Joining related columns</p>
+            </div>
+            <div>
+              <img
+                src="images/cleansing-final-data.png"
+                alt="Final cleaned data"
+              />
+              <p class="gallery-caption">Final cleaned dataset</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Project Outcome</h2>
+        <p>
+          The project demonstrates how data from multiple online flight booking
+          platforms can be collected, integrated, and cleaned through a
+          structured data transformation workflow.
+        </p>
+        <p>The cleaned dataset is prepared for further analysis.</p>
+      </section>
+
+      <section class="section">
+        <h2>Project Information</h2>
+        <p><b>Project Owner:</b> Siti Silviawati</p>
+        <p><b>Project Type:</b> Individual Project</p>
+        <p><b>Course:</b> Business Intelligence</p>
+        <p><b>Institution:</b> Universitas Pamulang</p>
+      </section>
+    </main>
+
+    <footer>Online Flight Ticket Data Transformation | Academic Project</footer>
+
+    <script>
+      function showDetail(number) {
+        document.querySelectorAll(".detail").forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        document.getElementById("detail" + number).classList.add("active");
+      }
+    </script>
+    <div class="image-zoom" id="imageZoom">
+      <span class="close-zoom" id="closeZoom">&times;</span>
+      <img id="zoomedImage" src="" alt="Enlarged project documentation" />
+    </div>
+    <script>
+      const imageZoom = document.getElementById("imageZoom");
+      const zoomedImage = document.getElementById("zoomedImage");
+      const closeZoom = document.getElementById("closeZoom");
+
+      document.querySelectorAll(".gallery img").forEach((image) => {
+        image.addEventListener("click", function () {
+          zoomedImage.src = this.src;
+          zoomedImage.alt = this.alt;
+          imageZoom.classList.add("active");
+        });
+      });
+
+      closeZoom.addEventListener("click", function () {
+        imageZoom.classList.remove("active");
+      });
+
+      imageZoom.addEventListener("click", function (event) {
+        if (event.target === imageZoom) {
+          imageZoom.classList.remove("active");
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          imageZoom.classList.remove("active");
+        }
+      });
+    </script>
+  </body>
+</html>

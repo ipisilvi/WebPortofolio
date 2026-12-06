@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Siti Silviawati | Personal Portfolio</title>
+
+    <meta
+      name="description"
+      content="Personal portfolio of Siti Silviawati, an Information Systems student interested in data analytics, technology, and web development."
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <!-- Background -->
+    <div class="stars-background" aria-hidden="true"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+      <div class="container">
+        <a class="navbar-brand" href="#home"> S<span>.</span>Silvi </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#certificates">Certificates</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center min-vh-100">
+          <div class="col-lg-6 hero-content">
+            <p class="hero-subtitle">
+              <span class="status-dot"></span>
+              WELCOME TO MY PORTFOLIO
+            </p>
+
+            <h1>
+              Hello, I'm
+              <span class="gradient-text">Siti Silviawati.</span>
+            </h1>
+
+            <h2 class="hero-role">Information Systems Student</h2>
+
+            <p class="hero-description">
+              An Information Systems student who enjoys exploring technology,
+              working with data, and creating digital solutions. I am always
+              eager to learn, develop new skills, and gain experience through
+              practical projects.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary-custom">
+                Explore My Work
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+
+              <a href="#contact" class="btn btn-outline-custom"> Contact Me </a>
+            </div>
+
+            <div class="hero-socials">
+              <a
+                href="https://www.linkedin.com/in/siti-silviawati-b08448257/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <i class="bi bi-linkedin"></i>
+              </a>
+
+              <a href="mailto:silviawa002@gmail.com" aria-label="Email">
+                <i class="bi bi-envelope"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6 hero-image-column">
+            <div class="hero-image-wrapper">
+              <div class="hero-image-glow"></div>
+
+              <div class="hero-image-frame editorial-profile-frame">
+                <img
+                  src="img/profile.jpeg"
+                  alt="Siti Silviawati"
+                  class="hero-image"
+                  onerror="
+                    this.style.display = 'none';
+                    this.parentElement.classList.add('image-placeholder');
+                  "
+                />
+
+                <span class="editorial-coordinate">SI — 2026</span>
+              </div>
+
+              <div class="floating-card floating-card-one">
+                <i class="bi bi-code-slash"></i>
+                <span>Technology</span>
+              </div>
+
+              <div class="floating-card floating-card-two">
+                <i class="bi bi-bar-chart"></i>
+                <span>Data Analytics</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator">
+        <span>SCROLL TO EXPLORE</span>
+        <i class="bi bi-arrow-down"></i>
+      </a>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section-padding">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label">GET TO KNOW ME</span>
+          <h2>About <span class="gradient-text">Me</span></h2>
+          <p>A little introduction about who I am.</p>
+        </div>
+
+        <div class="row align-items-center g-5">
+          <div class="col-lg-5 reveal">
+            <div class="about-image-wrapper">
+              <img
+                src="img/about.jpeg"
+                alt="About Siti Silviawati"
+                class="about-image"
+                onerror="
+                  this.style.display = 'none';
+                  this.parentElement.classList.add('image-placeholder');
+                "
+              />
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <div class="about-content">
+              <h3>
+                Curious to Learn,
+                <span class="gradient-text">Ready to Grow.</span>
+              </h3>
+
+              <p>
+                I am currently studying Information Systems at Universitas
+                Pamulang. My academic journey has introduced me to various
+                aspects of technology, from application development and database
+                management to data processing and business processes.
+              </p>
+
+              <p>
+                I enjoy learning through hands-on projects, exploring different
+                tools, and finding practical ways to solve problems. I believe
+                that continuous learning and experience are important for
+                building my knowledge and preparing for future opportunities.
+              </p>
+
+              <div class="about-information">
+                <div class="info-item">
+                  <i class="bi bi-mortarboard"></i>
+                  <div>
+                    <span>Education</span>
+                    <strong>Universitas Pamulang</strong>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i class="bi bi-book"></i>
+                  <div>
+                    <span>Major</span>
+                    <strong>Information Systems</strong>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i class="bi bi-geo-alt"></i>
+                  <div>
+                    <span>Location</span>
+                    <strong>Serang, Indonesia</strong>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <i class="bi bi-lightbulb"></i>
+                  <div>
+                    <span>Interests</span>
+                    <strong>Technology &amp; Digital Solutions</strong>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#contact" class="btn btn-primary-custom">
+                Let's Connect
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section-padding section-dark">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label">WHAT I HAVE LEARNED</span>
+          <h2>My <span class="gradient-text">Skills</span></h2>
+          <p>
+            Technical skills and tools I have explored through academic
+            projects, practical learning, and personal development.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="bi bi-bar-chart-line"></i>
+              </div>
+
+              <h3>Data &amp; Analytics</h3>
+              <p>
+                Working with data collection, processing, and basic analysis.
+              </p>
+
+              <div class="skill-tags">
+                <span>Microsoft Excel</span>
+                <span>SQL</span>
+                <span>KNIME</span>
+                <span>OpenRefine</span>
+                <span>Octoparse</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="bi bi-code-slash"></i>
+              </div>
+
+              <h3>Programming &amp; Development</h3>
+              <p>
+                Exploring programming concepts and web application development.
+              </p>
+
+              <div class="skill-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>PHP</span>
+                <span>C++</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="bi bi-database"></i>
+              </div>
+
+              <h3>Database Management</h3>
+              <p>
+                Learning to organize, manage, and retrieve data using databases.
+              </p>
+
+              <div class="skill-tags">
+                <span>MySQL</span>
+                <span>SQLite</span>
+                <span>SQL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="bi bi-laptop"></i>
+              </div>
+
+              <h3>Productivity Tools</h3>
+              <p>
+                Using office applications for documents, spreadsheets, and
+                presentations.
+              </p>
+
+              <div class="skill-tags">
+                <span>Microsoft Word</span>
+                <span>Microsoft Excel</span>
+                <span>PowerPoint</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="bi bi-phone"></i>
+              </div>
+
+              <h3>Mobile App Development</h3>
+              <p>Exploring mobile application development with Flutter.</p>
+
+              <div class="skill-tags">
+                <span>Flutter</span>
+                <span>Dart</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4 reveal">
+            <div class="skill-card">
+              <div class="skill-icon">
+                <i class="bi bi-people"></i>
+              </div>
+
+              <h3>Other Skills</h3>
+              <p>Skills developed through academic and work experiences.</p>
+
+              <div class="skill-tags">
+                <span>Teamwork</span>
+                <span>Communication</span>
+                <span>Problem Solving</span>
+                <span>Administration</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="section-padding">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label">MY LEARNING JOURNEY</span>
+          <h2>My <span class="gradient-text">Certificates</span></h2>
+          <p>
+            A collection of certificates from courses, training programs, and
+            learning activities that reflect my ongoing development.
+          </p>
+        </div>
+
+        <div class="certificate-folder-area" id="certificateFolderArea">
+          <button
+            type="button"
+            class="certificate-folder"
+            id="openCertificates"
+            aria-label="Open my certificates"
+          >
+            <span class="folder-back"></span>
+
+            <span class="folder-paper-stack">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+
+            <span class="folder-front"></span>
+            <span class="folder-title">MY CERTIFICATES</span>
+            <span class="folder-subtitle">15 Learning Achievements</span>
+
+            <span class="folder-open-hint">
+              <i class="bi bi-hand-index-thumb"></i>
+              Click to explore
+            </span>
+          </button>
+        </div>
+
+        <div class="certificate-gallery" id="certificateGallery">
+          <div class="certificate-gallery-header">
+            <div>
+              <span class="section-label">MY ACHIEVEMENTS</span>
+              <h3>Certificate Collection</h3>
+              <p>Scroll horizontally to explore all certificates.</p>
+            </div>
+
+            <button
+              type="button"
+              class="certificate-back-button"
+              id="closeCertificates"
+            >
+              <i class="bi bi-folder2-open"></i>
+              Back to Folder
+            </button>
+          </div>
+
+          <div class="certificate-carousel-wrapper">
+            <button
+              type="button"
+              class="certificate-scroll-button"
+              id="certificatePrev"
+              aria-label="Previous certificates"
+            >
+              <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="certificate-list" id="certificateList">
+              <!-- Generated by JavaScript -->
+            </div>
+
+            <button
+              type="button"
+              class="certificate-scroll-button"
+              id="certificateNext"
+              aria-label="Next certificates"
+            >
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+
+          <p class="certificate-scroll-hint">
+            <i class="bi bi-arrow-left-right"></i>
+            Use the arrows or scroll to see more
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section-padding section-dark">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label">MY WORK &amp; IDEAS</span>
+          <h2>Featured <span class="gradient-text">Projects</span></h2>
+          <p>
+            Take a look at selected projects where I have applied my knowledge
+            through academic assignments and practical work.
+          </p>
+        </div>
+
+        <div class="project-grid reveal" id="projectGrid">
+          <!-- Generated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Detail Modal -->
+    <div class="project-modal" id="projectModal">
+      <div class="project-modal-content">
+        <div class="project-modal-header">
+          <div>
+            <span class="section-label">PROJECT DETAILS</span>
+            <h3 id="detailProjectTitle">Project Name</h3>
+          </div>
+
+          <button
+            type="button"
+            class="project-modal-close"
+            id="closeProjectModal"
+            aria-label="Close project details"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div class="project-modal-body">
+          <img
+            src=""
+            alt="Project preview"
+            id="detailProjectImage"
+            class="project-detail-image"
+          />
+
+          <p class="project-detail-category" id="detailProjectCategory"></p>
+
+          <div class="project-detail-section">
+            <h4>Project Overview</h4>
+            <p id="detailOverview"></p>
+          </div>
+
+          <div class="project-detail-section">
+            <h4>Background</h4>
+            <p id="detailBackground"></p>
+          </div>
+
+          <div class="project-detail-section">
+            <h4>Objectives</h4>
+            <p id="detailObjectives"></p>
+          </div>
+
+          <div class="project-detail-section">
+            <h4>My Contribution</h4>
+            <p id="detailContribution"></p>
+          </div>
+
+          <div class="project-detail-section">
+            <h4>Tools &amp; Technologies</h4>
+            <div id="detailTools" class="project-tools"></div>
+          </div>
+
+          <div class="project-detail-section">
+            <h4>Project Status</h4>
+            <p id="detailStatus"></p>
+          </div>
+
+          <div
+            class="project-detail-section"
+            id="projectLiveDemoSection"
+            hidden
+          >
+            <h4>Try the Live Demo</h4>
+
+            <p>
+              Explore the Cloudy Cheese sales transaction system directly from
+              this portfolio.
+            </p>
+
+            <button
+              type="button"
+              id="openProjectDemo"
+              class="project-details-button"
+            >
+              Open Live Demo
+              <i class="bi bi-play-circle"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-label">GET IN TOUCH</span>
+          <h2>Let's <span class="gradient-text">Connect</span></h2>
+          <p>
+            Have an opportunity or idea to discuss? Feel free to send me a
+            message.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-8 reveal">
+            <div class="contact-card">
+              <div class="contact-decoration">
+                <i class="bi bi-send"></i>
+              </div>
+
+              <h3>Send Me a Message</h3>
+
+              <p class="contact-intro">
+                I am open to internship opportunities, professional
+                collaborations, and new experiences. I'd be happy to hear from
+                you.
+              </p>
+
+              <form id="contactForm" class="contact-form">
+                <div class="contact-form-group">
+                  <label for="contactName">Your Name</label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    name="from_name"
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
+
+                <div class="contact-form-group">
+                  <label for="contactEmail">Your Email</label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="from_email"
+                    placeholder="Enter your email address"
+                    required
+                  />
+                </div>
+
+                <div class="contact-form-group">
+                  <label for="contactSubject">Subject</label>
+                  <input
+                    type="text"
+                    id="contactSubject"
+                    name="subject"
+                    placeholder="Enter message subject"
+                    required
+                  />
+                </div>
+
+                <div class="contact-form-group">
+                  <label for="contactMessage">Your Message</label>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="5"
+                    placeholder="Write your message here..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-primary-custom contact-submit"
+                  id="contactSubmit"
+                >
+                  Send Message
+                  <i class="bi bi-send"></i>
+                </button>
+
+                <p
+                  id="contactStatus"
+                  class="contact-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </form>
+
+              <div class="contact-divider">
+                <span>OR CONNECT WITH ME</span>
+              </div>
+
+              <div class="contact-links">
+                <a
+                  href="https://www.linkedin.com/in/siti-silviawati-b08448257/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link-item"
+                >
+                  <span class="contact-link-icon">
+                    <i class="bi bi-linkedin"></i>
+                  </span>
+
+                  <span class="contact-link-text">
+                    <strong>LinkedIn</strong>
+                    <small>Connect professionally</small>
+                  </span>
+
+                  <i class="bi bi-arrow-up-right contact-link-arrow"></i>
+                </a>
+
+                <a
+                  href="https://github.com/ipisilvi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-link-item"
+                >
+                  <span class="contact-link-icon">
+                    <i class="bi bi-github"></i>
+                  </span>
+
+                  <span class="contact-link-text">
+                    <strong>GitHub</strong>
+                    <small>Explore my projects</small>
+                  </span>
+
+                  <i class="bi bi-arrow-up-right contact-link-arrow"></i>
+                </a>
+
+                <a
+                  href="mailto:silviawa002@gmail.com"
+                  class="contact-link-item"
+                >
+                  <span class="contact-link-icon">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+
+                  <span class="contact-link-text">
+                    <strong>Email</strong>
+                    <small>silviawa002@gmail.com</small>
+                  </span>
+
+                  <i class="bi bi-arrow-up-right contact-link-arrow"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <a href="#home" class="footer-logo"> S<span>.</span>Silvi </a>
+
+          <p>Designed &amp; developed by Siti Silviawati.</p>
+
+          <p class="footer-copyright">
+            &copy; <span id="currentYear"></span> All Rights Reserved.
+          </p>
+        </div>
+
+        <a
+          href="#home"
+          class="back-to-top"
+          id="backToTop"
+          aria-label="Back to top"
+        >
+          <i class="bi bi-arrow-up"></i>
+        </a>
+      </div>
+    </footer>
+
+    <!-- Certificate PDF Modal -->
+    <div class="certificate-modal" id="certificateModal">
+      <div class="certificate-modal-content">
+        <div class="certificate-modal-header">
+          <h3 id="modalCertificateTitle">Certificate Preview</h3>
+
+          <button
+            type="button"
+            id="closeCertificateModal"
+            aria-label="Close PDF"
+          >
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <iframe
+          src=""
+          id="certificatePDF"
+          title="Certificate PDF Preview"
+        ></iframe>
+
+        <div id="certificatePDFNotice" class="certificate-pdf-notice" hidden>
+          PDF belum tersedia. Masukkan file PDF sertifikat ke folder
+          <strong>img/certificates/</strong> dan samakan nama filenya dengan
+          daftar di script.js.
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="./script.js"></script>
+  </body>
+</html>

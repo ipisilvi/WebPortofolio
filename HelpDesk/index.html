@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelpDesk | Service Request Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark">H</div>
+          <div><strong>HelpDesk</strong><span>Service Center</span></div>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation">
+          <button class="nav-link active" data-page="dashboard">
+            <span class="nav-icon">▦</span> Dashboard
+          </button>
+          <button class="nav-link" data-page="tickets">
+            <span class="nav-icon">▤</span> All Tickets
+            <span class="nav-count" id="navTicketCount">0</span>
+          </button>
+          <button class="nav-link" data-page="new-ticket">
+            <span class="nav-icon">＋</span> Create Request
+          </button>
+          <button class="nav-link" data-page="reports">
+            <span class="nav-icon">▥</span> Reports
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-card-icon">✦</div>
+            <strong>Need assistance?</strong>
+            <p>Manage every request in one simple workspace.</p>
+            <button id="sidebarCreateBtn">
+              Create a ticket <span>→</span>
+            </button>
+          </div>
+          <div class="profile">
+            <div class="avatar">SA</div>
+            <div class="profile-info">
+              <strong>System Admin</strong><span>Administrator</span>
+            </div>
+            <span class="profile-more">•••</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
+            ☰
+          </button>
+          <div class="breadcrumb">
+            <span>Workspace</span><b>/</b
+            ><strong id="breadcrumbTitle">Dashboard</strong>
+          </div>
+          <div class="topbar-actions">
+            <div class="today-label" id="todayLabel"></div>
+            <button
+              class="icon-button"
+              id="notificationBtn"
+              title="Notifications"
+            >
+              ♧<i></i>
+            </button>
+            <div class="top-avatar">SA</div>
+          </div>
+        </header>
+
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h1>Good day, Admin <span>✦</span></h1>
+              <p class="subheading">
+                Here’s what’s happening with your service requests today.
+              </p>
+            </div>
+            <button class="primary-button" data-go="new-ticket">
+              <span>＋</span> Create New Ticket
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Total Tickets</span
+                ><span class="stat-icon orange">▤</span>
+              </div>
+              <strong id="statTotal">0</strong>
+              <div class="stat-foot">
+                <span class="stat-dot orange-dot"></span> All submitted requests
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Open Tickets</span><span class="stat-icon yellow">◷</span>
+              </div>
+              <strong id="statOpen">0</strong>
+              <div class="stat-foot">
+                <span class="stat-dot yellow-dot"></span> Waiting for action
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>In Progress</span><span class="stat-icon purple">↻</span>
+              </div>
+              <strong id="statProgress">0</strong>
+              <div class="stat-foot">
+                <span class="stat-dot purple-dot"></span> Currently being
+                handled
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Resolved</span><span class="stat-icon green">✓</span>
+              </div>
+              <strong id="statResolved">0</strong>
+              <div class="stat-foot">
+                <span class="stat-dot green-dot"></span> Successfully completed
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel chart-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Ticket Activity</h2>
+                  <p>Overview of ticket status</p>
+                </div>
+                <span class="period-pill">All time</span>
+              </div>
+              <div class="chart-area">
+                <div class="chart-y">
+                  <span>100</span><span>75</span><span>50</span><span>25</span
+                  ><span>0</span>
+                </div>
+                <div class="bar-chart" id="barChart"></div>
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot dot-orange"></i> Open</span
+                ><span><i class="legend-dot dot-red"></i> Urgent</span
+                ><span><i class="legend-dot dot-green"></i> Resolved</span>
+              </div>
+            </article>
+
+            <article class="panel priority-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Priority Overview</h2>
+                  <p>Requests by priority level</p>
+                </div>
+                <span class="more-mark">•••</span>
+              </div>
+              <div class="priority-list" id="priorityList"></div>
+              <div class="priority-note">
+                <span>✦</span> Keep urgent requests on top of your queue.
+              </div>
+            </article>
+          </div>
+
+          <article class="panel recent-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Recent Tickets</h2>
+                <p>Latest service requests from users</p>
+              </div>
+              <button class="text-button" data-go="tickets">
+                View all tickets <span>→</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>TICKET</th>
+                    <th>REQUESTER</th>
+                    <th>CATEGORY</th>
+                    <th>PRIORITY</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" id="page-tickets">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">MANAGEMENT</p>
+              <h1>All Tickets</h1>
+              <p class="subheading">
+                Track, organize, and manage every incoming request.
+              </p>
+            </div>
+            <button class="primary-button" data-go="new-ticket">
+              <span>＋</span> Create New Ticket
+            </button>
+          </div>
+          <article class="panel tickets-panel">
+            <div class="toolbar">
+              <div class="search-box">
+                <span>⌕</span
+                ><input
+                  id="searchInput"
+                  type="search"
+                  placeholder="Search ticket, requester, or subject..."
+                />
+              </div>
+              <select id="statusFilter" aria-label="Filter status">
+                <option value="all">All Status</option>
+                <option>Open</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+              </select>
+              <select id="priorityFilter" aria-label="Filter priority">
+                <option value="all">All Priorities</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Urgent</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>TICKET</th>
+                    <th>REQUESTER</th>
+                    <th>SUBJECT</th>
+                    <th>CATEGORY</th>
+                    <th>PRIORITY</th>
+                    <th>STATUS</th>
+                    <th>DATE</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="ticketsTable"></tbody>
+              </table>
+            </div>
+            <div class="table-footer">
+              <span id="resultCount">0 tickets</span
+              ><span>Demo data is saved in this browser</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" id="page-new-ticket">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">TICKET MANAGEMENT</p>
+              <h1>Create Request</h1>
+              <p class="subheading">
+                Fill in the details below to submit a new service request.
+              </p>
+            </div>
+          </div>
+          <div class="form-layout">
+            <form class="panel request-form" id="ticketForm">
+              <div class="form-section-title">
+                <span>01</span>
+                <div>
+                  <h2>Requester Information</h2>
+                  <p>Tell us who needs assistance.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label
+                  >Requester Name <b>*</b
+                  ><input
+                    name="requester"
+                    required
+                    placeholder="e.g. Alex Morgan"
+                /></label>
+                <label
+                  >Email Address <b>*</b
+                  ><input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="name@example.com"
+                /></label>
+                <label class="full"
+                  >Department <b>*</b
+                  ><select name="department" required>
+                    <option value="">Select department</option>
+                    <option>Information Technology</option>
+                    <option>Human Resources</option>
+                    <option>Finance</option>
+                    <option>Operations</option>
+                    <option>Academic</option>
+                    <option>General</option>
+                  </select></label
+                >
+              </div>
+              <div class="form-divider"></div>
+              <div class="form-section-title">
+                <span>02</span>
+                <div>
+                  <h2>Request Details</h2>
+                  <p>Describe the issue or assistance you need.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="full"
+                  >Request Subject <b>*</b
+                  ><input
+                    name="subject"
+                    required
+                    maxlength="80"
+                    placeholder="Briefly describe your request"
+                /></label>
+                <label
+                  >Category <b>*</b
+                  ><select name="category" required>
+                    <option value="">Choose category</option>
+                    <option>Account & Access</option>
+                    <option>Hardware</option>
+                    <option>Network</option>
+                    <option>Software</option>
+                    <option>Other</option>
+                  </select></label
+                >
+                <label
+                  >Priority <b>*</b
+                  ><select name="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                  </select></label
+                >
+                <label class="full"
+                  >Description <b>*</b
+                  ><textarea
+                    name="description"
+                    required
+                    rows="5"
+                    placeholder="Explain the issue, what happened, and any relevant details..."
+                  ></textarea>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  data-go="tickets"
+                >
+                  Cancel</button
+                ><button type="submit" class="primary-button">
+                  Submit Request <span>→</span>
+                </button>
+              </div>
+            </form>
+            <aside class="form-tip">
+              <div class="tip-icon">✦</div>
+              <h3>Before you submit</h3>
+              <p>
+                Provide clear details so the support team can understand and
+                handle your request efficiently.
+              </p>
+              <ul>
+                <li>Use a short, descriptive subject.</li>
+                <li>Select the correct category.</li>
+                <li>Choose priority based on urgency.</li>
+              </ul>
+              <div class="tip-bottom">
+                Your request will receive a unique ticket ID automatically.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-reports">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">ANALYTICS</p>
+              <h1>Reports & Insights</h1>
+              <p class="subheading">
+                A quick summary of service request performance.
+              </p>
+            </div>
+            <button class="secondary-button" id="exportBtn">
+              ↓ Export CSV
+            </button>
+          </div>
+          <div class="stats-grid report-stats">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Total Requests</span
+                ><span class="stat-icon orange">▤</span>
+              </div>
+              <strong id="reportTotal">0</strong>
+              <div class="stat-foot">All recorded tickets</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Completion Rate</span
+                ><span class="stat-icon green">✓</span>
+              </div>
+              <strong id="completionRate">0%</strong>
+              <div class="stat-foot">Resolved requests</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Urgent Requests</span><span class="stat-icon red">!</span>
+              </div>
+              <strong id="urgentCount">0</strong>
+              <div class="stat-foot">High attention required</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span>Pending Work</span><span class="stat-icon yellow">◷</span>
+              </div>
+              <strong id="pendingCount">0</strong>
+              <div class="stat-foot">Open and in progress</div>
+            </article>
+          </div>
+          <div class="dashboard-grid report-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Status Distribution</h2>
+                  <p>Current ticket breakdown</p>
+                </div>
+              </div>
+              <div class="distribution" id="statusDistribution"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Category Breakdown</h2>
+                  <p>Requests by service category</p>
+                </div>
+              </div>
+              <div class="category-breakdown" id="categoryBreakdown"></div>
+            </article>
+          </div>
+          <article class="panel report-note">
+            <div class="report-note-icon">ⓘ</div>
+            <div>
+              <strong>About this report</strong>
+              <p>
+                This portfolio project uses sample/demo data stored in your
+                browser. Export CSV to review the current ticket records in a
+                spreadsheet.
+              </p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="ticketModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">TICKET DETAILS</p>
+            <h2 id="modalTitle">Ticket Details</h2>
+          </div>
+          <button class="close-modal" id="closeModal">×</button>
+        </div>
+        <div id="modalContent"></div>
+        <div class="modal-actions">
+          <label
+            >Update status<select id="modalStatus">
+              <option>Open</option>
+              <option>In Progress</option>
+              <option>Resolved</option>
+            </select></label
+          ><button class="primary-button" id="saveStatus">Save Changes</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
